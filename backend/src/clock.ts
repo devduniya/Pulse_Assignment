@@ -1,0 +1,27 @@
+export interface Clock {
+  now(): number;
+}
+
+export const systemClock: Clock = {
+  now: () => Date.now(),
+};
+
+export class ManualClock implements Clock {
+  private current: number;
+
+  constructor(start: number) {
+    this.current = start;
+  }
+
+  now(): number {
+    return this.current;
+  }
+
+  set(ms: number): void {
+    this.current = ms;
+  }
+
+  advance(ms: number): void {
+    this.current += ms;
+  }
+}

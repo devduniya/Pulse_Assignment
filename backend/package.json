@@ -1,0 +1,18 @@
+{
+  "name": "pulse-backend",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Pulse mock audio-call backend: OTP login, wallet, and per-minute call billing.",
+  "type": "module",
+  "engines": {
+    "node": ">=22.18"
+  },
+  "scripts": {
+    "start": "node src/server.ts",
+    "test": "node --test test/billing.test.ts"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "typescript": "^5.9.0"
+  }
+}
