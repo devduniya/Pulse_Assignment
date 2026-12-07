@@ -7,6 +7,7 @@ plugins {
 }
 
 val apiBaseUrl: String = (project.findProperty("apiBaseUrl") as String?) ?: "http://10.0.2.2:3000"
+val releaseStoreFile: String? = project.findProperty("pulseReleaseStoreFile") as String?
 
 android {
     namespace = "com.pulse.app"
@@ -21,9 +22,23 @@ android {
         buildConfigField("String", "API_BASE_URL", "\"$apiBaseUrl\"")
     }
 
+    signingConfigs {
+        create("release") {
+            if (releaseStoreFile != null) {
+                storeFile = file(releaseStoreFile)
+                storePassword = project.findProperty("pulseReleaseStorePassword") as String?
+                keyAlias = project.findProperty("pulseReleaseKeyAlias") as String?
+                keyPassword = project.findProperty("pulseReleaseKeyPassword") as String?
+            }
+        }
+    }
+
     buildTypes {
         release {
             isMinifyEnabled = false
+            if (releaseStoreFile != null) {
+                signingConfig = signingConfigs.getByName("release")
+            }
         }
     }
 

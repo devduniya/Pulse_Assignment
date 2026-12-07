@@ -54,6 +54,16 @@ cd android
 
 The emulator reaches the laptop's `localhost` at `10.0.2.2`. For a physical phone, start the backend with `HOST=0.0.0.0` and pass your laptop's LAN address with `-PapiBaseUrl`. The app allows cleartext HTTP because it is a dev build. Use HTTPS for anything real.
 
+### Release APK
+
+[Pulse-0.1.0-release.apk](https://github.com/devduniya/Pulse_Assignment/releases/download/v0.1.0/Pulse-0.1.0-release.apk) is attached to the [v0.1.0 release](https://github.com/devduniya/Pulse_Assignment/releases/tag/v0.1.0), not committed to the repo. It is about 8 MB and signed with a demo key.
+
+```powershell
+adb install -r Pulse-0.1.0-release.apk   # start the backend first; the APK defaults to http://10.0.2.2:3000
+```
+
+To build it yourself, run `.\gradlew.bat assembleRelease`. Signing reads `pulseReleaseStoreFile`, `pulseReleaseStorePassword`, `pulseReleaseKeyAlias` and `pulseReleaseKeyPassword` from your Gradle user properties, so no secrets are in the repo. Without them the build produces an unsigned APK.
+
 ### What the app shows
 
 - **Pages**, one composable file each in `ui/screens/`: Login, Home (wallet balance, top-up, listeners) and In call (live timer, server balance, End call, and a summary once the call ends).

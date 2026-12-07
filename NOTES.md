@@ -34,6 +34,7 @@ The fix: only the sweeper cuts silent calls, and requests bill up to their own t
 
 ## Verification
 
+- Release APK v0.1.0 is signed with a demo key and installs and launches on the emulator. It is attached to the GitHub release, not committed, because build outputs stay out of the repo.
 - Demo recording of the app working: `App Working Functionality.mp4` in the project root (1 min 57 s).
 - `npm test` on the backend runs the two required billing tests (double heartbeat, auto-end at zero). Both pass.
 - `tsc --noEmit` on the backend is clean.
