@@ -4,6 +4,7 @@ A caller spends wallet credits to talk to a listener, billed per started minute.
 
 - **Backend:** Node 22 + TypeScript, no runtime dependencies, in-memory store (`backend/`)
 - **Client:** native Android, Kotlin + Jetpack Compose (`android/`)
+- **Demo recording:** [App Working Functionality.mp4](App%20Working%20Functionality.mp4) (1 min 57 s, in the project root)
 
 ```
 Pulse_Assignment/
@@ -139,7 +140,9 @@ Error codes: `invalid_phone`, `otp_not_requested`, `otp_expired`, `invalid_code`
 - **Hang-up** bills up to the hang-up time (`user_ended`).
 - **Double tap on Call** returns the call that's already active, so it creates one call and one charge.
 
-## 6. Demo script (for the 3–5 minute video)
+## 6. Demo video and script
+
+The recording [App Working Functionality.mp4](App%20Working%20Functionality.mp4) is in the project root. The steps below are the script it follows.
 
 1. Log in as `+910000000001`. Tap **Use it**, then **Verify and continue**.
 2. Enter `5` and tap **Top up**. Balance shows ₹5.

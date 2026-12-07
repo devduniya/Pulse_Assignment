@@ -34,6 +34,7 @@ The fix: only the sweeper cuts silent calls, and requests bill up to their own t
 
 ## Verification
 
+- Demo recording of the app working: `App Working Functionality.mp4` in the project root (1 min 57 s).
 - `npm test` on the backend runs the two required billing tests (double heartbeat, auto-end at zero). Both pass.
 - `tsc --noEmit` on the backend is clean.
 - Live run on the real clock: a ₹1 wallet with heartbeats every 15 s. The call ended at 60 s with `balance_exhausted`, and the wallet stayed at ₹0.
